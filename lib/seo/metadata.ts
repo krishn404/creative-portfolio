@@ -3,6 +3,7 @@ import {
   CREATOR_PROFILES,
   CREATOR_NAME,
   DEFAULT_OG_IMAGE,
+  SITE_HOST,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo/constants"
@@ -88,7 +89,7 @@ export function buildSeoPageMetadata(): Metadata {
   const ogImage = new URL(DEFAULT_OG_IMAGE, SITE_URL).toString()
 
   const description =
-    "Hidden SEO identity context for kantcancook (psyx) and the official portfolio at art.krixnx.xyz."
+    `SEO identity context for kantcancook (psyx) and the official portfolio at ${SITE_HOST}.`
 
   return {
     metadataBase: new URL(SITE_URL),

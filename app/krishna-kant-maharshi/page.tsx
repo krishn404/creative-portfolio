@@ -7,6 +7,7 @@ import {
   CREATOR_LINKEDIN,
   CREATOR_PINTEREST,
   CREATOR_PROFILE_PATH,
+  SITE_HOST,
   SITE_URL,
 } from "@/lib/seo/constants"
 import { buildCreatorProfileJsonLd } from "@/lib/seo/schema"
@@ -66,7 +67,7 @@ export default function CreatorProfilePage() {
         <section aria-labelledby="work-heading" className="mt-12 border-t border-border pt-8">
           <h2 id="work-heading" className="text-2xl font-semibold">Work and writing</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            This is the verified identity behind the portfolio at art.krixnx.xyz and the host of
+            This is the verified identity behind the portfolio at {SITE_HOST} and the host of
             {" "}<Link href="/blog" className="font-medium text-foreground underline underline-offset-4">KTWK Blog — Kezual Talks w Kant</Link>,
             an interview and writing series about artists, music, and culture.
           </p>

@@ -173,8 +173,9 @@ export async function validateSite(baseUrl, canonicalUrl = baseUrl) {
 }
 
 async function main() {
-  const base = process.env.SEO_BASE_URL || process.argv.find((value) => /^https?:\/\//.test(value)) || "https://art.krixnx.xyz"
-  const canonicalBase = process.env.SEO_CANONICAL_URL || (/(?:localhost|127\.0\.0\.1)/.test(base) ? "https://art.krixnx.xyz" : base)
+  const productionOrigin = "https://www.kantcancook.xyz"
+  const base = process.env.SEO_BASE_URL || process.argv.find((value) => /^https?:\/\//.test(value)) || productionOrigin
+  const canonicalBase = process.env.SEO_CANONICAL_URL || (/(?:localhost|127\.0\.0\.1)/.test(base) ? productionOrigin : base)
   const report = await validateSite(base, canonicalBase)
   console.log(JSON.stringify(report, null, 2))
   if (report.errors.length) process.exitCode = 1

@@ -6,6 +6,7 @@ import { NovelEditor } from "./NovelEditor"
 import { CoverImageUpload } from "./CoverImageUpload"
 import { computeReadTime, parseTagsInput, slugify, type ArticleType, type BlogPost, type PostWriteInput, type BlogFaq } from "@/lib/blog/utils"
 import { articleTypeOf, defaultSeoTitle, seoWarnings, displayDescription, documentTitle } from "@/lib/blog/seo"
+import { SITE_HOST } from "@/lib/seo/constants"
 
 type PostEditorFormProps = {
   post?: BlogPost
@@ -194,7 +195,7 @@ export function PostEditorForm({ post, onSave }: PostEditorFormProps) {
           </div>
           <div className="border border-black bg-white p-3 text-black" aria-label="Google search snippet preview">
             <p className="text-lg text-blue-800">{documentTitle(previewPost)}</p>
-            <p className="text-xs text-green-800">art.krixnx.xyz / blog / {slug || "post-slug"}</p>
+            <p className="text-xs text-green-800">{SITE_HOST} / blog / {slug || "post-slug"}</p>
             <p className="text-sm">{displayDescription(previewPost)}</p>
           </div>
           {warnings.length > 0 && <div className="border border-amber-700 bg-amber-50 p-3 text-amber-900"><p className="text-sm font-medium">Review before publishing (advisory)</p><ul className="mt-2 list-disc pl-5 text-sm" role="status">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul></div>}

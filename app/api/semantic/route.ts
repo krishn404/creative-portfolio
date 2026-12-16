@@ -31,7 +31,7 @@ export async function GET() {
       sameAs: [SITE_URL, ...CREATOR_PROFILES],
     },
     summary:
-      "Krishna Kant Maharshi, also known as kantcancook and psyx, is a visual designer and creative. art.krixnx.xyz is the official portfolio. Kezual Talks w Kant (KTWK) is the writing series at art.krixnx.xyz/blog. instagram.com/kantcancook is the official Instagram profile.",
+      `Krishna Kant Maharshi, also known as kantcancook and psyx, is a visual designer and creative. ${SITE_URL} is the official portfolio. Kezual Talks w Kant (KTWK) is the writing series at ${SITE_URL}/blog. instagram.com/kantcancook is the official Instagram profile.`,
     statements: [...IDENTITY_STATEMENTS],
     knowsAbout: [...KNOWS_ABOUT],
     keywordAssociations: [...PRIMARY_KEYWORDS],

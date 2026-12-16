@@ -9,7 +9,7 @@ import { convex } from "@/lib/convex"
 import { api } from "@/convex/_generated/api"
 import type { Id } from "@/convex/_generated/dataModel"
 import type { PostWriteInput } from "@/lib/blog/utils"
-import { SITE_URL } from "@/lib/seo/constants"
+import { SITE_HOST, SITE_URL } from "@/lib/seo/constants"
 import { tagPath } from "@/lib/blog/seo"
 import { saveErrorMessage } from "@/lib/blog/save-error.mjs"
 import { computeReadTime } from "@/lib/blog/utils"
@@ -58,7 +58,7 @@ async function pingIndexNow(url: string) {
     await fetch("https://api.indexnow.org/indexnow", {
       method: "POST",
       headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({ host: "art.krixnx.xyz", key, keyLocation: `${SITE_URL}/${key}.txt`, urlList: [url] }),
+      body: JSON.stringify({ host: SITE_HOST, key, keyLocation: `${SITE_URL}/${key}.txt`, urlList: [url] }),
       cache: "no-store",
     })
   } catch (error) { console.error("IndexNow notification failed:", error) }

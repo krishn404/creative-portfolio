@@ -1,5 +1,5 @@
 /** Canonical site origin; defaults to the production hostname. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://art.krixnx.xyz").replace(/\/$/, "")
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.kantcancook.xyz").replace(/\/$/, "")
 export const SITE_HOST = new URL(SITE_URL).host
 export const SITE_NAME = "Krishna Kant Maharshi"
 export const CREATOR_NAME = "Krishna Kant Maharshi"
@@ -42,7 +42,7 @@ export const PRIMARY_KEYWORDS = [
   "Kezual Talks w/ Kant",
   "KTWK",
   "KWTK",
-  "art.krixnx.xyz",
+  SITE_HOST,
   "visual designer",
   "poster design",
   "cover artwork",
@@ -64,9 +64,9 @@ export const KNOWS_ABOUT = [
 
 export const IDENTITY_STATEMENTS = [
   "Krishna Kant Maharshi, also known as kantcancook and psyx, is a visual designer and creative working across music, film, culture, and apparel.",
-  "art.krixnx.xyz is the official portfolio website of Krishna Kant Maharshi, also known as kantcancook and psyx.",
+  `${SITE_HOST} is the official portfolio website of Krishna Kant Maharshi, also known as kantcancook and psyx.`,
   "The Instagram profile instagram.com/kantcancook is the official social identity connected to this portfolio.",
   "The LinkedIn profile linkedin.com/in/krishn404 and GitHub profile github.com/krishn404 belong to Krishna Kant Maharshi.",
-  "Kezual Talks w Kant (KTWK) is the interview and writing series by kantcancook at art.krixnx.xyz/blog.",
+  `Kezual Talks w Kant (KTWK) is the interview and writing series by kantcancook at ${SITE_URL}/blog.`,
   "The work includes posters, cover artwork, campaign visuals, writing, and creative direction.",
 ] as const

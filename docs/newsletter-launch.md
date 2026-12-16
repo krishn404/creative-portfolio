@@ -28,7 +28,7 @@ Set these values in the **production Convex deployment**. Do not prefix any of t
 ```txt
 ADMIN_SESSION_TOKEN=<the exact same value as Vercel>
 RESEND_API_KEY=re_...
-SITE_URL=https://art.krixnx.xyz
+SITE_URL=https://www.kantcancook.xyz
 NEWSLETTER_FROM=Krishna <letter@your-domain>
 ```
 

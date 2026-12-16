@@ -25,7 +25,7 @@ function findTyped(value, type, result = []) {
 }
 
 async function main() {
-  const base = (process.argv.find((value) => /^https?:\/\//.test(value)) || "https://art.krixnx.xyz").replace(/\/$/, "")
+  const base = (process.argv.find((value) => /^https?:\/\//.test(value)) || "https://www.kantcancook.xyz").replace(/\/$/, "")
   const sitemapResponse = await fetch(`${base}/sitemap.xml`)
   if (!sitemapResponse.ok) throw new Error(`Sitemap returned ${sitemapResponse.status}`)
 

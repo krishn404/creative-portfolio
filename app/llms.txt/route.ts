@@ -1,7 +1,7 @@
 import { convex } from "@/lib/convex"
 import { api } from "@/convex/_generated/api"
 import type { BlogPost } from "@/lib/blog/utils"
-import { BLOG_ALIASES, BLOG_NAME, CREATOR_GITHUB, CREATOR_INSTAGRAM, CREATOR_LINKEDIN, SITE_URL } from "@/lib/seo/constants"
+import { BLOG_ALIASES, BLOG_NAME, CREATOR_GITHUB, CREATOR_INSTAGRAM, CREATOR_LINKEDIN, SITE_HOST, SITE_URL } from "@/lib/seo/constants"
 
 export const revalidate = 3600
 
@@ -23,7 +23,7 @@ export async function GET() {
   const body = [
     "# llms.txt",
     "",
-    "site: art.krixnx.xyz",
+    `site: ${SITE_HOST}`,
     "name: Krishna Kant Maharshi portfolio",
     "creator: Krishna Kant Maharshi",
     "alternate_name: kantcancook, kant can cook, psyx",
@@ -41,7 +41,7 @@ export async function GET() {
     "summary: Official creative portfolio for Krishna Kant Maharshi (kantcancook), including Kezual Talks w Kant (KTWK) interviews and writing.",
     "facts:",
     "- Krishna Kant Maharshi, kantcancook, kant can cook, and psyx refer to the same creator identity.",
-    "- art.krixnx.xyz is the official portfolio.",
+    `- ${SITE_HOST} is the official portfolio.`,
     "- instagram.com/kantcancook is the official Instagram profile.",
     "- linkedin.com/in/krishn404 and github.com/krishn404 are verified creator profiles for Krishna Kant Maharshi.",
     `- ${BLOG_NAME} (KTWK) is the interview and writing series published at ${SITE_URL}/blog.`,

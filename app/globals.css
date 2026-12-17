@@ -585,7 +585,7 @@ body.hide-page-blur .gradual-blur-page {
 
 @keyframes hero-portrait-intro {
   from {
-    opacity: 0;
+    opacity: 0.12;
     filter: blur(18px);
     transform: scale(0.97);
   }
@@ -596,9 +596,27 @@ body.hide-page-blur .gradual-blur-page {
   }
 }
 
+@keyframes hero-label-intro {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-portrait-intro {
     animation-name: hero-portrait-intro;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+  .hero-label-intro {
+    animation-name: hero-label-intro;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     animation-fill-mode: both;
   }

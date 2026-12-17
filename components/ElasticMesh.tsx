@@ -140,6 +140,7 @@ export default function ElasticMesh({
   style,
 }: ElasticMeshProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const invalidateRef = useRef<(() => void) | null>(null)
   const propsRef = useRef({ color1, color2, highlight, showGrid, gridDensity, gridOpacity, gridColor, borderRadius, stiffness, damping, grabRadius, pull, wobble, tilt, shading, interaction, enabled })
   propsRef.current = { color1, color2, highlight, showGrid, gridDensity, gridOpacity, gridColor, borderRadius, stiffness, damping, grabRadius, pull, wobble, tilt, shading, interaction, enabled }
 
@@ -214,10 +215,19 @@ export default function ElasticMesh({
       },
     })
     const mesh = new Mesh(gl, { geometry, program })
-    if (image) {
-      const imageElement = new Image()
+    let frameId: number | null = null
+    const scheduleFrame = () => {
+      if (frameId === null) frameId = requestAnimationFrame(render)
+    }
+    invalidateRef.current = scheduleFrame
+    const imageElement = image ? new Image() : null
+    if (imageElement) {
+      imageElement.onload = () => {
+        texture.image = imageElement
+        program.uniforms.uHasImage.value = 1
+        scheduleFrame()
+      }
       imageElement.src = image
-      imageElement.onload = () => { texture.image = imageElement; program.uniforms.uHasImage.value = 1 }
     }
 
     let aspect = 1
@@ -228,6 +238,7 @@ export default function ElasticMesh({
       aspect = width / height
       program.uniforms.uAspect.value = aspect
       program.uniforms.uRes.value = [width, height]
+      scheduleFrame()
     }
     const observer = new ResizeObserver(resize)
     observer.observe(container)
@@ -239,22 +250,44 @@ export default function ElasticMesh({
       pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1
       pointer.y = 1 - ((clientY - rect.top) / rect.height) * 2
     }
-    const onMove = (event: MouseEvent) => { if (propsRef.current.interaction === "hover") { setPointer(event.clientX, event.clientY); pointer.active = true } }
-    const onEnter = () => { if (propsRef.current.interaction === "hover") pointer.active = true }
-    const onLeave = () => { pointer.active = false }
-    const onDown = (event: MouseEvent) => { if (propsRef.current.interaction === "drag") { setPointer(event.clientX, event.clientY); pointer.active = true } }
-    const onUp = () => { if (propsRef.current.interaction === "drag") pointer.active = false }
+    const onMove = (event: MouseEvent) => {
+      if (propsRef.current.interaction !== "hover") return
+      setPointer(event.clientX, event.clientY)
+      pointer.active = true
+      scheduleFrame()
+    }
+    const onEnter = () => {
+      if (propsRef.current.interaction !== "hover") return
+      pointer.active = true
+      scheduleFrame()
+    }
+    const onLeave = () => {
+      pointer.active = false
+      scheduleFrame()
+    }
+    const onDown = (event: MouseEvent) => {
+      if (propsRef.current.interaction !== "drag") return
+      setPointer(event.clientX, event.clientY)
+      pointer.active = true
+      scheduleFrame()
+    }
+    const onUp = () => {
+      if (propsRef.current.interaction !== "drag") return
+      pointer.active = false
+      scheduleFrame()
+    }
     container.addEventListener("mousemove", onMove)
     container.addEventListener("mouseenter", onEnter)
     container.addEventListener("mouseleave", onLeave)
     container.addEventListener("mousedown", onDown)
     window.addEventListener("mouseup", onUp)
 
-    let frameId = 0
-    const render = () => {
+    function render() {
+      frameId = null
       const current = propsRef.current
       const radius = Math.max(0.08, current.grabRadius)
       const retaining = 1 - current.damping
+      let moving = pointer.active && current.enabled && !reduceMotion
       for (let index = 0; index < count; index += 1) {
         const offset = index * 3
         const x = grid[index * 2] * 2 - 1
@@ -282,6 +315,9 @@ export default function ElasticMesh({
         offsets[offset] = position[offset]
         offsets[offset + 1] = position[offset + 1]
         offsets[offset + 2] = position[offset + 2]
+        const remainingMotion = Math.abs(position[offset]) + Math.abs(position[offset + 1]) + Math.abs(position[offset + 2]) +
+          Math.abs(velocity[offset]) + Math.abs(velocity[offset + 1]) + Math.abs(velocity[offset + 2])
+        if (remainingMotion > 0.0001) moving = true
       }
       for (let index = 0; index < count; index += 1) normals[index * 3 + 2] = 1
       geometry.attributes.aOffset.needsUpdate = true
@@ -297,13 +333,16 @@ export default function ElasticMesh({
       program.uniforms.uShading.value = current.shading
       program.uniforms.uTilt.value = (current.tilt * Math.PI) / 180
       renderer.render({ scene: mesh })
-      frameId = requestAnimationFrame(render)
+      // The mesh is stationary after the springs settle. Resume on resize, image load or interaction.
+      if (moving) scheduleFrame()
     }
-    frameId = requestAnimationFrame(render)
+    scheduleFrame()
     container.appendChild(gl.canvas)
 
     return () => {
-      cancelAnimationFrame(frameId)
+      if (frameId !== null) cancelAnimationFrame(frameId)
+      invalidateRef.current = null
+      if (imageElement) imageElement.onload = null
       observer.disconnect()
       container.removeEventListener("mousemove", onMove)
       container.removeEventListener("mouseenter", onEnter)
@@ -314,6 +353,8 @@ export default function ElasticMesh({
       gl.getExtension("WEBGL_lose_context")?.loseContext()
     }
   }, [image, resolution])
+
+  useEffect(() => { invalidateRef.current?.() })
 
   return <div ref={containerRef} className={`${styles.mesh}${className ? ` ${className}` : ""}`} style={style} />
 }

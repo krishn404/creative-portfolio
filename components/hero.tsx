@@ -142,41 +142,36 @@ export default function HeroSection() {
             </div>
           </motion.div>
 
-          <motion.div className="mt-5 grid w-full max-w-sm grid-cols-2 gap-x-4 gap-y-2 px-4 text-center text-xs sm:max-w-md md:hidden">
+          <div className="mt-5 grid w-full max-w-sm grid-cols-2 gap-x-4 gap-y-2 px-4 text-center text-xs sm:max-w-md md:hidden">
             {[HERO_LABELS[0], HERO_LABELS[2], HERO_LABELS[1], HERO_LABELS[3]].map((label, index) => (
-              <motion.span
+              <span
                 key={label.text}
-                initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{
-                  duration: HERO_LABEL_DURATION,
-                  delay: HERO_LABEL_START_DELAY + index * HERO_LABEL_STAGGER,
-                  ease: [0.22, 1, 0.36, 1],
+                className="hero-label-intro"
+                style={{
+                  animationDuration: `${HERO_LABEL_DURATION}s`,
+                  animationDelay: `${HERO_LABEL_START_DELAY + index * HERO_LABEL_STAGGER}s`,
                 }}
               >
                 {label.text}
-              </motion.span>
+              </span>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* floating labels */}
       <div className="pointer-events-none absolute inset-0 hidden md:block">
         {HERO_LABELS.map((label, index) => (
-          <motion.span
+          <span
             key={label.text}
-            className={`absolute ${label.desktop} text-xs`}
-            initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              duration: HERO_LABEL_DURATION,
-              delay: HERO_LABEL_START_DELAY + index * HERO_LABEL_STAGGER,
-              ease: [0.22, 1, 0.36, 1],
+            className={`hero-label-intro absolute ${label.desktop} text-xs`}
+            style={{
+              animationDuration: `${HERO_LABEL_DURATION}s`,
+              animationDelay: `${HERO_LABEL_START_DELAY + index * HERO_LABEL_STAGGER}s`,
             }}
           >
             {label.text}
-          </motion.span>
+          </span>
         ))}
       </div>
 

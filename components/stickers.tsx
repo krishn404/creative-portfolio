@@ -227,7 +227,8 @@ function Sticker({ src, index, position }: StickerProps) {
           fill
           className="object-contain drop-shadow-sm"
           draggable={false}
-          priority={index < 3} // Prioritize first 3 stickers
+          loading="eager"
+          fetchPriority="low"
         />
       </div>
     </motion.div>
@@ -237,7 +238,7 @@ function Sticker({ src, index, position }: StickerProps) {
 export default function Stickers() {
   const [mounted, setMounted] = useState(false)
   const stickerCount = STICKER_POSITIONS.length
-  const stickerPaths = Array.from({ length: stickerCount }, (_, i) => `/stickers/${i + 1}.png`)
+  const stickerPaths = Array.from({ length: stickerCount }, (_, i) => `/stickers/${i + 1}.webp`)
 
   useEffect(() => {
     setMounted(true)

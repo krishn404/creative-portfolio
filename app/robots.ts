@@ -11,12 +11,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/api/og", "/api/works$", "/api/blog$"],
         disallow: ["/admin", "/api"],
       },
       {
         userAgent: ["GPTBot", "Google-Extended", "ClaudeBot", "PerplexityBot", "Applebot-Extended", "Bytespider", "CCBot", "Amazonbot"],
-        allow: "/",
+        allow: ["/", "/api/og", "/api/works$", "/api/blog$"],
         disallow: ["/admin", "/api"],
       },
     ],

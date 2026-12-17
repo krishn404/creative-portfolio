@@ -27,7 +27,7 @@ function personNode() {
     name: CREATOR_NAME,
     alternateName: [...CREATOR_ALIASES],
     url: creatorProfileUrl,
-    image: `${SITE_URL}/api/og?title=kantcancook%20Artist`,
+    image: `${SITE_URL}/stickers/me-1024.webp`,
     description:
       "Krishna Kant Maharshi, also known as kantcancook and psyx, is a visual designer and creative working across music, film, culture, and apparel.",
     sameAs: [...CREATOR_PROFILES, SITE_URL],
@@ -70,7 +70,7 @@ export function buildPortfolioJsonLd(): JsonLd[] {
       "@id": websiteId,
       url: SITE_URL,
       name: SITE_NAME,
-      alternateName: [...CREATOR_ALIASES, BLOG_NAME, ...BLOG_ALIASES],
+      alternateName: [...CREATOR_ALIASES],
       description:
         "Visual design, posters, cover art, campaigns, writing, and creative direction by Krishna Kant Maharshi, also known as kantcancook.",
       publisher: { "@id": personId },

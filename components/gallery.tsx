@@ -72,6 +72,8 @@ function ProgressiveImage({
           src={getCloudinaryPlaceholder(src) ?? undefined}
           alt=""
           aria-hidden="true"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           className={`absolute inset-0 h-full w-full scale-110 object-cover blur-2xl transition-opacity duration-300 ${
             loaded ? "opacity-0" : "opacity-100"
           }`}

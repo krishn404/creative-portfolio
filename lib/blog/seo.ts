@@ -1,5 +1,14 @@
 import { buildMetaDescription, buildTldr, inferArticleType, plainTextFromContent } from "@/convex/postText"
 import { slugify, type ArticleType, type BlogPost } from "@/lib/blog/utils"
+import { BLOG_ALIASES } from "@/lib/seo/constants"
+
+const publicationTags = new Set(BLOG_ALIASES.map(slugify))
+const preferredTopic = { slug: "indian-indie-music", label: "Indian indie music" }
+
+function topicKey(tag: string) {
+  const slug = slugify(tag)
+  return slug === "indian-independent-music" ? preferredTopic.slug : slug
+}
 
 export function postTopics(post: Pick<BlogPost, "tags"> & Partial<Pick<BlogPost, "keywords">>): string[] {
   return Array.from(
@@ -8,12 +17,12 @@ export function postTopics(post: Pick<BlogPost, "tags"> & Partial<Pick<BlogPost,
 }
 
 export function tagPath(tag: string) {
-  return `/blog/tag/${slugify(tag)}`
+  return publicationTags.has(slugify(tag)) ? "/blog" : `/blog/tag/${topicKey(tag)}`
 }
 
 export function postsForTag(posts: BlogPost[], tag: string) {
-  const key = slugify(tag)
-  return posts.filter((post) => postTopics(post).some((topic) => slugify(topic) === key))
+  const key = topicKey(tag)
+  return posts.filter((post) => postTopics(post).some((topic) => topicKey(topic) === key))
 }
 
 export function displayExcerpt(post: BlogPost) {
@@ -67,11 +76,11 @@ export function defaultSeoTitle(post: Partial<BlogPost> & Pick<BlogPost, "title"
 
 export function documentTitle(post: Partial<BlogPost> & Pick<BlogPost, "title">) {
   const headline = (post.seoTitle?.trim() || defaultSeoTitle(post)).trim()
-  return /(?:^|\s)[|—-]\s*KTWK$/i.test(headline) ? headline : `${headline} | KTWK`
+  return /\bKTWK$/i.test(headline) ? headline : `${headline} | KTWK`
 }
 
 export function isIndexableTag(posts: BlogPost[], tag: string) {
-  return postsForTag(posts, tag).length >= 2
+  return !publicationTags.has(slugify(tag)) && postsForTag(posts, tag).length >= 2
 }
 
 function contentImagesMissingAlt(content: string) {
@@ -111,7 +120,9 @@ export function allTags(posts: BlogPost[]) {
   const tags = new Map<string, string>()
   for (const post of posts) {
     for (const topic of postTopics(post)) {
-      tags.set(slugify(topic), topic)
+      if (publicationTags.has(slugify(topic))) continue
+      const key = topicKey(topic)
+      tags.set(key, key === preferredTopic.slug ? preferredTopic.label : topic)
     }
   }
   return Array.from(tags.entries()).map(([slug, label]) => ({ slug, label }))
@@ -134,7 +145,7 @@ export function seoWarnings(input: {
 }) {
   const warnings: string[] = []
   const headline = input.seoTitle.trim() || input.title.trim()
-  const patterned = `${headline} | KTWK`
+  const patterned = documentTitle({ title: headline })
   if (!input.excerpt.trim()) warnings.push("Excerpt is empty. A short summary will be generated from the body.")
   if (input.excerpt.trim() === input.title.trim()) warnings.push("Excerpt repeats the title. Add a factual summary of this specific piece.")
   if (!input.metaDescription.trim()) warnings.push("Meta description is empty. A deterministic description will be generated from the excerpt.")

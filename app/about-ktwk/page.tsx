@@ -15,8 +15,7 @@ export const metadata: Metadata = {
 }
 
 export default async function AboutKtwkPage() {
-  let posts: BlogPost[] = []
-  try { posts = await convex.query(api.posts.getPublishedPosts) } catch (error) { console.error("Failed to load KTWK posts:", error) }
+  const posts: BlogPost[] = await convex.query(api.posts.getPublishedPosts)
   return <>
     <JsonLd data={[
       { "@context": "https://schema.org", "@type": "CreativeWorkSeries", "@id": `${SITE_URL}/about-ktwk#series`, name: BLOG_DISPLAY_NAME, alternateName: [...BLOG_ALIASES], description: "An interview and writing series about artists, music, and culture, hosted by Krishna Kant Maharshi, also known as Kantcancook and Psyx.", url: `${SITE_URL}/about-ktwk`, creator: { "@id": `${SITE_URL}#person` }, hasPart: posts.map((post) => ({ "@type": "BlogPosting", headline: post.title, url: `${SITE_URL}/blog/${post.slug}` })) },

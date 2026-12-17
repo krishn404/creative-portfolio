@@ -11,7 +11,7 @@ registerHooks({
     return nextResolve(specifier, context)
   },
 })
-const { articleTypeOf, documentTitle, displayDescription, isIndexableTag, summaryHeading } = await import('../lib/blog/seo.ts')
+const { allTags, articleTypeOf, documentTitle, displayDescription, isIndexableTag, postsForTag, summaryHeading, tagPath } = await import('../lib/blog/seo.ts')
 const { articleKeywords } = await import('../lib/seo/schema.ts')
 const { renderPostContent } = await import('../lib/blog/render-content.ts')
 
@@ -19,6 +19,21 @@ test('search titles retain the complete headline and explicit SEO title', () => 
   const title = 'Krameri on Music, Identity, and the Freedom to Create'
   assert.equal(documentTitle({ title }), `${title} | KTWK`)
   assert.equal(documentTitle({ title, seoTitle: '  A complete custom headline  ' }), 'A complete custom headline | KTWK')
+  assert.equal(documentTitle({ title, seoTitle: 'Arsu bhai KTWK' }), 'Arsu bhai KTWK')
+})
+
+test('publication tags lead to the blog and synonymous Indian indie topics share an archive', () => {
+  const posts = [
+    { tags: ['KTWK', 'Indian independent music'], keywords: [] },
+    { tags: ['Kezual Talks w Kant', 'Indian indie music'], keywords: [] },
+  ]
+  assert.equal(tagPath('ktwk'), '/blog')
+  assert.equal(tagPath('Kezual Talks w Kant'), '/blog')
+  assert.equal(tagPath('Indian independent music'), '/blog/tag/indian-indie-music')
+  assert.deepEqual(allTags(posts), [{ slug: 'indian-indie-music', label: 'Indian indie music' }])
+  assert.equal(postsForTag(posts, 'Indian indie music').length, 2)
+  assert.equal(isIndexableTag(posts, 'KTWK'), false)
+  assert.equal(isIndexableTag(posts, 'Indian indie music'), true)
 })
 
 test('descriptions use article-specific text without generic boilerplate', () => {

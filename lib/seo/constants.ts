@@ -28,7 +28,7 @@ export const BLOG_ALIASES = [
   "Kezual Talks w/ Kant",
 ] as const
 export const BLOG_DESCRIPTION =
-  "KTWK Blog — Kezual Talks w Kant, also written Kezual Talks with Kant: interviews, reviews, and conversations with artists shaping music and culture."
+  "KTWK Blog — Kezual Talks w Kant. Interviews with independent artists, music production conversations and album reviews, hosted by Krishna Kant Maharshi."
 export const DEFAULT_OG_IMAGE = "/api/og?title=Krishna%20Kant%20Maharshi"
 
 export const PRIMARY_KEYWORDS = [

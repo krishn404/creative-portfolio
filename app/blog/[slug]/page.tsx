@@ -22,19 +22,11 @@ type PageProps = {
 }
 
 async function getPost(slug: string): Promise<BlogPost | null> {
-  try {
-    return await convex.query(api.posts.getPostBySlug, { slug })
-  } catch {
-    return null
-  }
+  return await convex.query(api.posts.getPostBySlug, { slug })
 }
 
 async function getAllPublished(): Promise<BlogPost[]> {
-  try {
-    return await convex.query(api.posts.getPublishedPosts)
-  } catch {
-    return []
-  }
+  return await convex.query(api.posts.getPublishedPosts)
 }
 
 export async function generateStaticParams() {
@@ -89,10 +81,8 @@ export default async function BlogPostPage({ params }: PageProps) {
   const [post, allPosts] = await Promise.all([getPost(slug), getAllPublished()])
 
   if (!post) {
-    try {
-      const target = await convex.query(api.posts.getRedirectTarget, { slug })
-      if (target) permanentRedirect(`/blog/${target}`)
-    } catch (error) { console.error("Failed to resolve old post slug:", error) }
+    const target = await convex.query(api.posts.getRedirectTarget, { slug })
+    if (target) permanentRedirect(`/blog/${target}`)
     notFound()
   }
 

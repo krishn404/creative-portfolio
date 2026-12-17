@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import { convex } from "@/lib/convex"
 import { api } from "@/convex/_generated/api"
 import { SITE_URL } from "@/lib/seo/constants"
@@ -11,9 +11,16 @@ import type { BlogPost } from "@/lib/blog/utils"
 
 type Props = { params: Promise<{ tag: string }> }
 async function getPosts(): Promise<BlogPost[]> {
-  try { return await convex.query(api.posts.getPublishedPosts) } catch { return [] }
+  return await convex.query(api.posts.getPublishedPosts)
 }
 export const revalidate = 3600
+
+function topicDescription(label: string) {
+  if (tagPath(label) === "/blog/tag/indian-indie-music") {
+    return "Explore India's independent music scene through KTWK interviews with musicians and producers, covering songwriting, production, releases and creative life."
+  }
+  return `Kezual Talks w Kant interviews and writing about ${label}.`
+}
 
 export async function generateStaticParams() {
   return allTags(await getPosts()).map(({ slug }) => ({ tag: slug }))
@@ -21,11 +28,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag } = await params
+  if (tagPath(tag) !== `/blog/tag/${tag}`) permanentRedirect(tagPath(tag))
   const posts = await getPosts()
   const label = allTags(posts).find((item) => item.slug === tag)?.label
   if (!label) return { title: "Tag not found", robots: { index: false, follow: false } }
   const title = `${label.slice(0, 42)} | KTWK topics`
-  const description = `Kezual Talks w Kant interviews and writing about ${label}.`.slice(0, 159)
+  const description = topicDescription(label).slice(0, 159)
   const indexable = isIndexableTag(posts, label)
   const image = `${SITE_URL}/api/og?title=${encodeURIComponent(label)}&subtitle=${encodeURIComponent("Kezual Talks w Kant")}`
   return { title: { absolute: title }, description, robots: { index: indexable, follow: true }, alternates: { canonical: `${SITE_URL}${tagPath(label)}`, types: { "application/rss+xml": "/blog/rss.xml" } }, openGraph: { type: "website", title, description, url: `${SITE_URL}${tagPath(label)}`, images: [{ url: image, width: 1200, height: 630, alt: `${label} on Kezual Talks w Kant` }] }, twitter: { card: "summary_large_image", title, description, images: [image] } }
@@ -33,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogTagPage({ params }: Props) {
   const { tag } = await params
+  if (tagPath(tag) !== `/blog/tag/${tag}`) permanentRedirect(tagPath(tag))
   const posts = await getPosts()
   const label = allTags(posts).find((item) => item.slug === tag)?.label
   if (!label) notFound()
@@ -48,7 +57,7 @@ export default async function BlogTagPage({ params }: Props) {
       <p className="blog-font-mono text-[10px] tracking-[0.2em] text-[var(--text-secondary)]">[TOPIC]</p>
       <hr className="my-4 border-black" />
       <h1 className="blog-font-headline text-5xl font-semibold sm:text-7xl">{label}</h1>
-      <p className="mt-5 max-w-2xl text-base leading-relaxed">Kezual Talks w Kant conversations and writing about {label}.</p>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed">{topicDescription(label)}</p>
       <hr className="my-8 border-black" />
       <PostGrid posts={tagged} />
     </div>

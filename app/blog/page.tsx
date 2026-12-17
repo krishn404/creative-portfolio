@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { convex } from "@/lib/convex"
 import { api } from "@/convex/_generated/api"
-import { BLOG_DESCRIPTION, BLOG_DISPLAY_NAME, BLOG_NAME, SITE_URL } from "@/lib/seo/constants"
+import { BLOG_DESCRIPTION, BLOG_DISPLAY_NAME, BLOG_NAME, CREATOR_PROFILE_PATH, SITE_URL } from "@/lib/seo/constants"
 import { buildBlogJsonLd } from "@/lib/seo/schema"
 import { BlogListing } from "@/components/blog/BlogListing"
 import { JsonLd } from "@/components/seo/JsonLd"
-import { toBlogPostCard, type BlogPost, type BlogPostCard } from "@/lib/blog/utils"
+import { toBlogPostCard, type BlogPost } from "@/lib/blog/utils"
+import { allTags, isIndexableTag, tagPath } from "@/lib/blog/seo"
 
 export const revalidate = 3600
 
@@ -21,13 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-  let posts: BlogPostCard[] = []
-  try {
-    const published = await convex.query(api.posts.getPublishedPosts) as BlogPost[]
-    posts = published.map(toBlogPostCard)
-  } catch (error) {
-    console.error("Failed to fetch blog posts:", error)
-  }
+  const published = await convex.query(api.posts.getPublishedPosts) as BlogPost[]
+  const posts = published.map(toBlogPostCard)
+  const topics = allTags(published).filter(({ label }) => isIndexableTag(published, label))
 
   return (
     <>
@@ -37,6 +34,16 @@ export default async function BlogPage() {
           <Link href="/" className="underline">Home</Link><span aria-hidden="true"> / </span><span>{BLOG_NAME}</span>
         </nav>
         <BlogListing posts={posts} />
+        <section aria-labelledby="ktwk-topics" className="mt-10 border-t border-black pt-6">
+          <h2 id="ktwk-topics" className="blog-font-headline text-2xl font-semibold">Explore KTWK topics</h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+            {topics.map(({ slug, label }) => <li key={slug}><Link href={tagPath(label)} className="inline-block border border-black px-3 py-2 underline underline-offset-4">{label}</Link></li>)}
+          </ul>
+          <p className="blog-font-body mt-6 max-w-2xl leading-relaxed">
+            Kezual Talks w Kant is hosted by <Link href={CREATOR_PROFILE_PATH} rel="author" className="underline">Krishna Kant Maharshi (kantcancook / psyx)</Link>.
+            Read more <Link href="/about-ktwk" className="underline">about KTWK and its conversations with artists</Link>.
+          </p>
+        </section>
       </div>
     </>
   )

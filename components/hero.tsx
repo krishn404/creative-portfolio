@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import localFont from "next/font/local"
@@ -101,12 +100,14 @@ export default function HeroSection() {
               animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
               transition={{ duration: HERO_PORTRAIT_DURATION, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Image
-                src="/stickers/me.png"
+              <img
+                src="/stickers/me-1024.webp"
+                srcSet="/stickers/me-640.webp 640w, /stickers/me-1024.webp 1024w"
+                sizes="(min-width: 768px) 500px, (min-width: 640px) 340px, 280px"
                 alt="Portrait of Krishna Kant Maharshi"
-                width={500}
-                height={600}
-                priority
+                width={1024}
+                height={1024}
+                fetchPriority="high"
                 className="mx-auto h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] md:max-w-[500px]"
               />
             </motion.div>
@@ -128,7 +129,7 @@ export default function HeroSection() {
               className="mx-auto mt-3 aspect-[5/3] w-full max-w-[300px] sm:max-w-[360px] md:mt-4 md:max-w-[500px]"
             >
               <ElasticMesh
-                image="/hero.png"
+                image="/hero.webp"
                 showGrid={false}
                 borderRadius={0}
                 tilt={8}

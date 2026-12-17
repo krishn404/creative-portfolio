@@ -17,11 +17,11 @@ const headlineLines = [
 const disciplines = ["Posters", "Cover Art", "Campaigns", "Identity", "Visual Direction", "Writing"]
 
 const workedFor: LogoItem[] = [
-  { src: "/marquee/tbh.png", alt: "TBH", title: "TBH" },
-  { src: "/marquee/bypolar.png", alt: "Bypolar", title: "Bypolar" },
+  { src: "/marquee/tbh.webp", alt: "TBH", title: "TBH" },
+  { src: "/marquee/bypolar.webp", alt: "Bypolar", title: "Bypolar" },
   // { src: "/marquee/dl91.png", alt: "DL91", title: "DL91" },
-  { src: "/marquee/montage.png", alt: "Montage", title: "Montage" },
-  { src: "/marquee/oriole.png", alt: "Oriole", title: "Oriole" },
+  { src: "/marquee/montage.webp", alt: "Montage", title: "Montage" },
+  { src: "/marquee/oriole.webp", alt: "Oriole", title: "Oriole" },
 ]
 
 export default function About() {
@@ -33,8 +33,12 @@ export default function About() {
         <aside className="flex flex-col gap-10 lg:col-span-3 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
           <div className="flex items-center gap-3 lg:block">
             <img
-              src="/pfp.jpg"
+              src="/pfp-small.webp"
               alt="Krishna Kant Maharshi"
+              width={192}
+              height={192}
+              loading="lazy"
+              decoding="async"
               className="h-14 w-14 shrink-0 rounded-full object-cover lg:mb-4 lg:h-16 lg:w-16"
             />
             <div>

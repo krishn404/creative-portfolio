@@ -34,6 +34,8 @@ const getOptimizedImage = (url: string, width: number) => {
   return url.replace("/upload/", `/upload/f_auto,q_auto:good,w_${width}/`)
 }
 
+const galleryImageSizes = "(min-width: 1280px) 403px, (min-width: 1024px) calc((100vw - 72px) / 3), (min-width: 640px) calc((100vw - 52px) / 2), calc(100vw - 32px)"
+
 function ProgressiveImage({
   src,
   alt,
@@ -42,6 +44,7 @@ function ProgressiveImage({
   imageStyle,
   priority = false,
   imageWidth = 1200,
+  sizes,
   onClick,
   onImageLoaded,
   draggable = false,
@@ -53,12 +56,16 @@ function ProgressiveImage({
   imageStyle?: CSSProperties
   priority?: boolean
   imageWidth?: number
+  sizes?: string
   onClick?: () => void
   onImageLoaded?: () => void
   draggable?: boolean
 }) {
   const [loaded, setLoaded] = useState(false)
   const [hasError, setHasError] = useState(false)
+  const srcSet = sizes && src.includes("/upload/")
+    ? [480, 720, 960, 1200].map((width) => `${getOptimizedImage(src, width)} ${width}w`).join(", ")
+    : undefined
 
   useEffect(() => {
     setLoaded(false)
@@ -86,6 +93,8 @@ function ProgressiveImage({
       />
       <img
         src={getOptimizedImage(src, imageWidth)}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
@@ -381,6 +390,7 @@ export default function Gallery() {
                           src={getWorkMedia(work)[0]?.url || work.img}
                           alt={work.title}
                           priority={false}
+                          sizes={galleryImageSizes}
                           className="h-full w-full"
                           imgClassName="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
@@ -397,6 +407,7 @@ export default function Gallery() {
                             src={getWorkMedia(work)[1].url}
                             alt={`${work.title}, alternate view`}
                             priority={false}
+                            sizes={galleryImageSizes}
                             onImageLoaded={() => markImageLoaded(getWorkMedia(work)[1].url)}
                             className="h-full w-full"
                             imgClassName="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"

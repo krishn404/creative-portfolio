@@ -95,14 +95,13 @@ export default function HeroSection() {
       <div className="relative z-10 flex justify-center md:absolute md:inset-0 md:items-center">
         <div className="flex w-full flex-col items-center justify-center">
           <div className="w-full px-4 sm:px-6 md:px-0">
-            <motion.div
-              initial={{ opacity: 0, filter: "blur(18px)", scale: 0.97 }}
-              animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-              transition={{ duration: HERO_PORTRAIT_DURATION, ease: [0.22, 1, 0.36, 1] }}
+            <div
+              className="hero-portrait-intro"
+              style={{ animationDuration: `${HERO_PORTRAIT_DURATION}s` }}
             >
               <img
                 src="/stickers/me-1024.webp"
-                srcSet="/stickers/me-640.webp 640w, /stickers/me-1024.webp 1024w"
+                srcSet="/stickers/me-512.webp 512w, /stickers/me-640.webp 640w, /stickers/me-1024.webp 1024w"
                 sizes="(min-width: 768px) 500px, (min-width: 640px) 340px, 280px"
                 alt="Portrait of Krishna Kant Maharshi"
                 width={1024}
@@ -110,7 +109,7 @@ export default function HeroSection() {
                 fetchPriority="high"
                 className="mx-auto h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] md:max-w-[500px]"
               />
-            </motion.div>
+            </div>
           </div>
 
           <motion.div

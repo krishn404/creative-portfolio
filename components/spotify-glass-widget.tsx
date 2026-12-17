@@ -10,6 +10,7 @@ interface SpotifyStatus {
   artist: string
   album: string
   albumArt: string
+  albumArtCompact?: string
   url: string
   playedAt: number | null
   progressMs: number | null
@@ -190,6 +191,8 @@ export default function SpotifyGlassWidget() {
     ? "min(160px, 58vw)"
     : "180px"
 
+  const albumArt = isCompact ? data?.albumArtCompact || data?.albumArt : data?.albumArt
+
   const cdTopIdle = isCompact
     ? "-60px"
     : "-90px"
@@ -232,12 +235,12 @@ export default function SpotifyGlassWidget() {
           }}
         >
           {/* Dynamic Background */}
-          {data?.albumArt ? (
+          {albumArt ? (
             <>
               <div
                 className="absolute inset-0"
                 style={{
-                  backgroundImage: `url(${data.albumArt})`,
+                  backgroundImage: `url(${albumArt})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   filter:
@@ -333,7 +336,7 @@ export default function SpotifyGlassWidget() {
                 <div
                   className="relative w-full h-full rounded-full overflow-hidden"
                   style={{
-                    backgroundImage: data?.albumArt
+                    backgroundImage: albumArt
                       ? "none"
                       : "linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%)",
                     backgroundSize: "cover",
@@ -346,10 +349,12 @@ export default function SpotifyGlassWidget() {
                     `,
                   }}
                 >
-                  {data?.albumArt ? (
+                  {albumArt && data ? (
                     <img
-                      src={data.albumArt}
+                      src={albumArt}
                       alt={`${data.album} by ${data.artist}`}
+                      width={180}
+                      height={180}
                       className="absolute inset-0 w-full h-full object-cover rounded-full"
                     />
                   ) : (

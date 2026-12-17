@@ -59,6 +59,7 @@ export interface SpotifyStatus {
   artist: string
   album: string
   albumArt: string
+  albumArtCompact?: string
   url: string
   playedAt: number | null
   progressMs: number | null
@@ -168,6 +169,7 @@ export async function getSpotifyStatus(): Promise<SpotifyStatus | null> {
           album: data.item.album.name,
           albumArt:
             data.item.album.images[0]?.url || "",
+          albumArtCompact: data.item.album.images.find((image) => image.width >= 300 && image.width <= 400)?.url,
           url: data.item.external_urls.spotify,
           playedAt: data.timestamp,
           progressMs: data.progress_ms ?? null,
@@ -260,6 +262,7 @@ async function getLastPlayed(
       album: item.track.album.name,
       albumArt:
         item.track.album.images[0]?.url || "",
+      albumArtCompact: item.track.album.images.find((image) => image.width >= 300 && image.width <= 400)?.url,
       url: item.track.external_urls.spotify,
       playedAt: new Date(
         item.played_at

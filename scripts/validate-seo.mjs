@@ -114,6 +114,16 @@ export async function validateSite(baseUrl, canonicalUrl = baseUrl) {
   if (duplicateSitemapUrls.length) fail(`Duplicate sitemap URLs: ${[...new Set(duplicateSitemapUrls)].join(", ")}`)
   if (sitemapUrls.some((url) => !url.startsWith(`${canonicalBase}/`) && url !== canonicalBase)) fail("Sitemap contains a URL outside the canonical origin")
 
+  if (robots.includes(`Sitemap: ${canonicalBase}/sitemap.txt`)) {
+    const { response, text } = await fetchText(`${base}/sitemap.txt`)
+    const textUrls = text.trim().split(/\r?\n/).filter(Boolean)
+    if (!response.ok) fail(`sitemap.txt returned ${response.status}`)
+    if (!response.headers.get("content-type")?.startsWith("text/plain")) fail("sitemap.txt must be served as plain text")
+    if (textUrls.length !== sitemapUrls.length || new Set(textUrls).size !== textUrls.length || textUrls.some((url) => !sitemapUrls.includes(url))) {
+      fail("Text sitemap does not match the canonical XML sitemap")
+    }
+  }
+
   const blog = inspectHtml(blogHtml)
   const linkedArticles = [...new Set(blog.hrefs
     .map((href) => new URL(new URL(href, base).pathname, canonicalBase).toString())

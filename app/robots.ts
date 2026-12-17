@@ -4,8 +4,6 @@ import { SITE_HOST, SITE_URL } from "@/lib/seo/constants"
 /** Static metadata route; avoid dynamic evaluation so crawlers always get a stable file. */
 export const dynamic = "force-static"
 
-const SITEMAP_URL = `${SITE_URL}/sitemap.xml`
-
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -20,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api"],
       },
     ],
-    sitemap: SITEMAP_URL,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap.txt`],
     // Host must be a hostname (not a full URL); full URLs confuse parsers and are non-standard.
     host: SITE_HOST,
   }

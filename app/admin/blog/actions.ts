@@ -44,6 +44,7 @@ async function refreshBlogPaths(slug?: string, tags: string[] = []) {
   revalidatePath("/")
   revalidatePath("/blog")
   revalidatePath("/sitemap.xml")
+  revalidatePath("/sitemap.txt")
   revalidatePath("/about-ktwk")
   revalidatePath("/blog/rss.xml")
   revalidatePath("/blog/tag/[tag]", "page")
